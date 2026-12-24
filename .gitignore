@@ -1,0 +1,22 @@
+# 编译产物与依赖
+backend/target/
+frontend/dist/
+frontend/node_modules/
+*.class
+*.jar
+
+# IDE 与本地配置
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+!.env.example
+
+# 日志、系统文件与临时文件
+*.log
+logs/
+.DS_Store
+Thumbs.db
+*.tmp
+
