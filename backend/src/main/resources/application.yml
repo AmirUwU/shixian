@@ -1,0 +1,30 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: shixian-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/shixian?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+shixian:
+  jwt:
+    # 本地开发默认密钥；正式部署请通过 JWT_SECRET 环境变量覆盖为随机长字符串
+    secret: ${JWT_SECRET:shixian-local-dev-jwt-secret-key-change-me-in-production-2026}
+    expire-days: ${JWT_EXPIRE_DAYS:7}
+
+logging:
+  level:
+    root: INFO
+    com.shixian: INFO
